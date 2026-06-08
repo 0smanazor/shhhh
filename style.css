@@ -1,0 +1,844 @@
+/* ============================================================
+   style.css — Shhh
+   Editöryal minimalizm: siyah/beyaz, bol boşluk, güçlü tipografi
+============================================================ */
+
+/* ── CSS Değişkenleri ───────────────────────────────────── */
+:root {
+  --c-black:  #0a0a0a;
+  --c-white:  #fafafa;
+  --c-grey-1: #1a1a1a;
+  --c-grey-2: #555555;
+  --c-grey-3: #999999;
+  --c-grey-4: #d4d4d4;
+  --c-grey-5: #f0f0f0;
+
+  --font-display: 'Inter', system-ui, sans-serif;
+--font-body:    'Inter', system-ui, sans-serif;
+
+  --nav-h:     72px;   /* header yüksekliği */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in:  cubic-bezier(0.64, 0, 0.78, 0);
+}
+
+/* ── Reset / Base ────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none; /* varsayılan imleci gizle */
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--c-white);
+  color: var(--c-black);
+  overflow-x: hidden;
+}
+
+/* Yazı seçimi rengi */
+::selection {
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   mix-blend-mode: difference sayesinde beyaz zeminde siyah,
+   siyah zeminde beyaz görünür — ekstra JS kontrolü gerekmez.
+============================================================ */
+#custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  mix-blend-mode: difference;
+  transform: translate(-100px, -100px);
+  margin-left: -5px;
+  margin-top: -5px;
+  will-change: transform;
+  transition: opacity 0.2s ease;
+}
+
+/* ============================================================
+   LOADING SCREEN
+============================================================ */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--c-black);
+  display: flex;
+  align-items: flex-end;          /* sayaç alt kısımda */
+  justify-content: flex-end;
+  padding: 48px 56px;
+  transition: opacity 0.8s var(--ease-out), visibility 0.8s;
+}
+
+/* Sayaç gizlenince */
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#loader-counter {
+  font-family: var(--font-body);
+  font-size: clamp(80px, 14vw, 160px);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  color: var(--c-white);
+  line-height: 1;
+  user-select: none;
+}
+
+/* ============================================================
+   SITE WRAPPER
+============================================================ */
+#site-wrapper {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+#site-wrapper.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+#main-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: transparent;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Scroll sonrası header arka planı */
+#main-header.scrolled {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--c-grey-4);
+}
+
+/* Logo placeholder */
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.header-logo {
+  height: 80px;
+  width: auto;
+  display: block;
+}
+
+/* Navigasyon */
+.header-nav {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--c-black);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+  transition: opacity 0.25s ease;
+}
+
+/* Alt çizgi hover efekti */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--c-black);
+  transition: width 0.3s var(--ease-out);
+}
+
+.nav-link:hover {
+  opacity: 0.55;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ============================================================
+   HERO SECTION
+============================================================ */
+#hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 40px) 40px 80px;
+  text-align: center;
+  position: relative;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Ana başlık */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(80px, 18vw, 220px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  color: var(--c-black);
+  animation: heroReveal 1.4s var(--ease-out) 0.2s both;
+}
+
+/* Alt metin */
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: clamp(13px, 1.8vw, 17px);
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  color: var(--c-grey-2);
+  text-transform: uppercase;
+  animation: heroReveal 1.4s var(--ease-out) 0.5s both;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll ipucu — ince dikey çizgi */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scroll-line {
+  display: block;
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--c-grey-3));
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50%       { opacity: 0.9; transform: scaleY(1.15); }
+}
+
+/* ============================================================
+   ORTAK SECTION AYARLARI
+============================================================ */
+.fade-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+.fade-section.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-inner--split {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.section-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-grey-3);
+  margin-bottom: 24px;
+}
+
+.section-label--light {
+  color: var(--c-white);
+}
+
+/* ============================================================
+   FELSEFİ BÖLÜM
+============================================================ */
+.section-felsefe {
+  padding: 120px 40px;
+  background: var(--c-black);
+  border-top: none;
+}
+
+.section-felsefe .section-label {
+  color: var(--c-white);
+}
+
+.section-felsefe .section-title {
+  color: var(--c-white);
+}
+
+.section-felsefe .section-text p {
+  color: var(--c-white);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--c-black);
+  margin-bottom: 48px;
+}
+
+.section-text p {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.7vw, 17.5px);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--c-grey-2);
+  max-width: 620px;
+}
+
+.section-text p + p {
+  margin-top: 24px;
+}
+
+/* ============================================================
+   KİTLER / NOTLAR (açık arka plan)
+============================================================ */
+.section-alt {
+  padding: 100px 40px;
+  border-top: 1px solid var(--c-grey-4);
+}
+
+.section-title-sm {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--c-black);
+  margin-bottom: 24px;
+}
+
+.section-title-sm--light {
+  color: var(--c-white);
+}
+
+.section-text-sm {
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--c-grey-2);
+}
+
+.section-text-sm--light {
+  color: var(--c-white);
+}
+
+/* ============================================================
+   RESET BÖLÜMÜ (koyu arka plan)
+============================================================ */
+.section-dark {
+  padding: 100px 40px;
+  background: var(--c-black);
+  border-top: none;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.site-footer {
+  padding: 60px 40px;
+  border-top: 1px solid var(--c-grey-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-copy,
+.footer-tagline {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--c-grey-3);
+}
+
+/* ============================================================
+   MOBİL RESPONSIVE
+============================================================ */
+@media (max-width: 768px) {
+  :root { --nav-h: 60px; }
+
+  #main-header {
+    padding: 0 24px;
+  }
+
+  .header-nav {
+    gap: 20px;
+  }
+
+  #hero {
+    padding: calc(var(--nav-h) + 32px) 24px 64px;
+  }
+
+  .section-inner--split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .section-felsefe,
+  .section-alt,
+  .section-dark {
+    padding: 72px 24px;
+  }
+
+  .site-footer {
+    padding: 40px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-nav {
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+  }
+}
+/* ============================================================
+   BREATH CIRCLE — Reset bölümü
+============================================================ */
+.breath-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.breath-ring {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.breath-svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 180px; height: 180px;
+  transform: rotate(-90deg);
+}
+
+#ringProgress {
+  transition: stroke-dashoffset 1s linear;
+}
+
+.breath-circle {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: var(--c-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transform: scale(1);
+  transition: transform 1s ease;
+}
+
+.breath-label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--c-black);
+  text-transform: uppercase;
+  font-weight: 500;
+  user-select: none;
+}
+
+.breath-phase,
+.breath-timer {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  height: 14px;
+  margin: 0;
+}
+
+.breath-phase { color: var(--c-white); }
+.breath-timer { color: var(--c-white); }
+.discover-btn {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 14px 32px;
+  border: 1px solid var(--c-black);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-black);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.35s var(--ease-out);
+}
+
+.discover-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--c-black);
+  transform: translateX(-100%);
+  transition: transform 0.35s var(--ease-out);
+  z-index: 0;
+}
+
+.discover-btn:hover::before {
+  transform: translateX(0);
+}
+
+.discover-btn:hover {
+  color: var(--c-white);
+}
+
+.discover-btn span {
+  position: relative;
+  z-index: 1;
+}
+/* ============================================================
+   KIT GRID
+============================================================ */
+.kit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.kit-card {
+  display: block;
+  padding: 20px 16px;
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--c-grey-4);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s var(--ease-out);
+}
+
+.kit-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--c-black);
+  transform: translateY(100%);
+  transition: transform 0.4s var(--ease-out);
+  z-index: 0;
+}
+
+.kit-card:hover::before {
+  transform: translateY(0);
+}
+
+.kit-card:hover {
+  border-color: var(--c-black);
+}
+
+.kit-card-label {
+  position: absolute;
+  top: 20px;
+  left: 16px;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-grey-3);
+  transition: color 0.35s var(--ease-out);
+}
+
+.kit-card:hover .kit-card-label {
+  color: var(--c-white);
+}
+
+.kit-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  stroke: var(--c-black);
+  fill: none;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  z-index: 1;
+  overflow: visible;
+  transition: stroke 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.kit-card:hover .kit-icon {
+  stroke: var(--c-white);
+  transform: translate(-50%, calc(-50% - 5px));
+}
+
+/* ── Kit Card — İncele etiketi ── */
+.kit-card-cta {
+  position: absolute;
+  bottom: 20px;
+  left: 16px;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-grey-4);
+  transition: color 0.35s var(--ease-out);
+}
+
+.kit-card:hover .kit-card-cta {
+  color: var(--c-white);
+}
+
+/* ── Anaokulu: güneş ışınları uzar ── */
+.sun-ray {
+  stroke-dasharray: 3;
+  stroke-dashoffset: 2;
+  transition: stroke-dashoffset 0.45s var(--ease-out);
+}
+.kit-card:hover .sun-ray {
+  stroke-dashoffset: 0;
+}
+
+/* ── İlk-Ortaokul: sayfalar sırayla çizilerek açılır ── */
+.book-closed {
+  transition: opacity 0.18s ease;
+}
+.kit-card:hover .book-closed {
+  opacity: 0;
+}
+.book-page-l,
+.book-page-r {
+  opacity: 0;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: opacity 0.2s ease, stroke-dashoffset 0s;
+}
+.kit-card:hover .book-page-l {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.5s var(--ease-out), opacity 0s;
+}
+.kit-card:hover .book-page-r {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.5s var(--ease-out) 0.12s, opacity 0s 0.12s;
+}
+
+/* ── Lise: ampul parlama ışınları belirir ── */
+.glow-ray {
+  stroke-dasharray: 2 20;
+  stroke-dashoffset: 2;
+  transition: stroke-dashoffset 0.4s var(--ease-out);
+}
+.kit-card:hover .glow-ray {
+  stroke-dashoffset: 0;
+}
+
+/* ── Yetişkin: evrak çantası kapağı açılır ── */
+.case-lid {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform 0.45s var(--ease-out);
+}
+.kit-card:hover .case-lid {
+  transform: translateY(-8px);
+}
+
+/* Mobil: 2x2 grid */
+@media (max-width: 768px) {
+  .kit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Çok küçük ekran: tek kolon */
+@media (max-width: 380px) {
+  .kit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   GÜNÜN SORUSU
+============================================================ */
+.question-card {
+  margin-top: 48px;
+  padding: 40px 48px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.question-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.question-category {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-white);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 5px 12px;
+}
+
+.question-date {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  color: var(--c-white);
+}
+
+.question-text {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.5vw, 38px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--c-white);
+  margin-bottom: 40px;
+}
+
+/* Günün Sorusu — Tartışmaya Katıl butonu (koyu arka plan üzerinde) */
+.discuss-btn {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 14px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-white);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+
+.discuss-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateX(-100%);
+  transition: transform 0.35s var(--ease-out);
+  z-index: 0;
+}
+
+.discuss-btn:hover::before {
+  transform: translateX(0);
+}
+
+.discuss-btn:hover {
+  color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.discuss-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.question-next-note {
+  margin-top: 28px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--c-white);
+}
+
+@media (max-width: 768px) {
+  .question-card {
+    padding: 28px 24px;
+  }
+}

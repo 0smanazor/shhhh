@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soru Arşivi — SHHH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="tartisma.css" />
+  <style>
+    /* ── Arşiv Sayfası Ek Stilleri ───────────────────────── */
+    .arsiv-hero {
+      background: var(--c-black);
+      padding: 140px 40px 72px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .arsiv-hero-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .arsiv-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 20px;
+    }
+    .arsiv-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--c-white);
+    }
+
+    .arsiv-section {
+      background: var(--t-page-bg);
+      padding: 72px 40px 120px;
+      transition: background 0.3s ease;
+    }
+    .arsiv-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .arsiv-list {
+      border-top: 1px solid var(--t-border);
+    }
+
+    .arsiv-item {
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      gap: 24px;
+      align-items: baseline;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--t-border-sub);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s ease;
+    }
+    .arsiv-item:last-child { border-bottom: none; }
+    .arsiv-item--today { background: var(--t-card-hover); margin: 0 -12px; padding: 24px 12px; }
+
+    .arsiv-day {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--t-text-faint);
+      text-transform: uppercase;
+    }
+    .arsiv-item--today .arsiv-day { color: var(--t-text); font-weight: 500; }
+
+    .arsiv-item-body { display: flex; flex-direction: column; gap: 4px; }
+
+    .arsiv-cat {
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--t-text-faint);
+    }
+
+    .arsiv-q {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--t-text-muted);
+    }
+    .arsiv-item:hover .arsiv-q { color: var(--t-text); }
+
+    .arsiv-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .arsiv-yorum-count {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--t-text-faint);
+    }
+
+    .arsiv-arrow {
+      font-size: 11px;
+      color: var(--t-border);
+      transition: color 0.2s ease;
+    }
+    .arsiv-item:hover .arsiv-arrow { color: var(--t-text); }
+
+    @media (max-width: 768px) {
+      .arsiv-hero  { padding: 110px 24px 52px; }
+      .arsiv-section { padding: 48px 24px 80px; }
+      .arsiv-item {
+        grid-template-columns: 70px 1fr;
+        grid-template-rows: auto auto;
+      }
+      .arsiv-meta { grid-column: 2; flex-direction: row; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-wrapper" class="visible">
+
+    <header id="main-header" class="scrolled">
+      <a href="index.html" class="logo-link">
+        <img src="shhh_logo.svg" alt="Shhh logo" class="header-logo" />
+      </a>
+      <nav class="header-nav">
+        <button class="t-theme-toggle" id="t-theme-toggle" title="Tema değiştir">◐</button>
+        <a href="index.html" class="nav-link">← Geri</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <div class="arsiv-hero">
+      <div class="arsiv-hero-inner">
+        <span class="arsiv-label">Soru Arşivi</span>
+        <h1 class="arsiv-title">Son 30 günün<br/>soruları.</h1>
+      </div>
+    </div>
+
+    <!-- Liste -->
+    <div class="arsiv-section">
+      <div class="arsiv-inner">
+        <div class="arsiv-list" id="arsiv-list"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const SORULAR = [
+      { text: 'Romalı İmparatorluk neden çöktü?',                              category: 'Tarih'      },
+      { text: 'Mısır piramitleri nasıl inşa edildi?',                          category: 'Tarih'      },
+      { text: 'Büyük Çin Seddi neden inşa edildi?',                            category: 'Tarih'      },
+      { text: 'Osmanlı İmparatorluğu neden yıkıldı?',                          category: 'Tarih'      },
+      { text: 'Fransız Devrimi neden patlak verdi?',                           category: 'Tarih'      },
+      { text: 'İkinci Dünya Savaşı nasıl başladı?',                            category: 'Tarih'      },
+      { text: 'Atlantis gerçekten var mıydı?',                                 category: 'Mitoloji'   },
+      { text: 'Antik Olimpiyat Oyunları neden başlatıldı?',                    category: 'Tarih'      },
+      { text: 'Einstein görelilik teorisini nasıl keşfetti?',                  category: 'Bilim'      },
+      { text: 'İnsan beyninin yalnızca %10\'unu kullandığı doğru mu?',        category: 'Bilim'      },
+      { text: 'Okyanusların derinliklerinde neler yaşıyor?',                   category: 'Doğa'       },
+      { text: 'Göç eden kuşlar rotalarını nasıl buluyor?',                     category: 'Doğa'       },
+      { text: 'Dinozorlar gerçekten bir göktaşıyla mı yok oldu?',             category: 'Bilim'      },
+      { text: 'Evrenin genişlemesi ne anlama geliyor?',                        category: 'Astronomi'  },
+      { text: 'Kara delikler nasıl oluşuyor?',                                 category: 'Astronomi'  },
+      { text: 'Mars\'ta yaşam var olabilir mi?',                               category: 'Astronomi'  },
+      { text: 'Pamukkale travertenleri nasıl oluştu?',                         category: 'Coğrafya'   },
+      { text: 'Antarktika\'da neden hiçbir ülke yok?',                        category: 'Coğrafya'   },
+      { text: 'Amazon ormanları neden "dünyanın akciğerleri"?',                category: 'Coğrafya'   },
+      { text: 'İstanbul neden Doğu ile Batı arasında köprü sayılıyor?',       category: 'Coğrafya'   },
+      { text: 'Leonardo da Vinci aynı anda nasıl bu kadar şey öğrenebildi?',  category: 'Sanat'      },
+      { text: 'Müzik insan duygularını neden bu kadar etkiliyor?',            category: 'Sanat'      },
+      { text: 'Mona Lisa\'nın gülüşünün sırrı nedir?',                       category: 'Sanat'      },
+      { text: 'İpek Yolu dünya tarihini nasıl şekillendirdi?',                category: 'Tarih'      },
+      { text: 'Para nasıl icat edildi?',                                       category: 'Ekonomi'    },
+      { text: 'Diller nasıl ortaya çıktı?',                                    category: 'Dil'        },
+      { text: 'Türkçe kaç yaşında ve nereden geliyor?',                        category: 'Dil'        },
+      { text: 'Yapay zeka gerçekten "düşünebiliyor" mu?',                     category: 'Teknoloji'  },
+      { text: 'İnternet nasıl icat edildi?',                                   category: 'Teknoloji'  },
+      { text: 'Demokratik sistemler nasıl ortaya çıktı?',                      category: 'Siyaset'    },
+      { text: 'Uyku neden bu kadar önemli?',                                   category: 'Sağlık'     },
+      { text: 'İnsan beyni kaç yıl gelişmeye devam eder?',                    category: 'Sağlık'     },
+      { text: 'Fotoğrafı kim icat etti ve nasıl?',                             category: 'Teknoloji'  },
+      { text: 'Antik Roma\'da günlük yaşam nasıldı?',                         category: 'Tarih'      },
+      { text: 'Küresel ısınma gezegeni nasıl değiştiriyor?',                   category: 'Doğa'       },
+      { text: 'Uzayda ses neden duyulmaz?',                                    category: 'Astronomi'  },
+      { text: 'Türk Kurtuluş Savaşı neden başladı?',                           category: 'Tarih'      },
+    ];
+
+    const MONTHS = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran',
+                    'Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+
+    function todayDayKey() {
+      const now = new Date();
+      return Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    }
+
+    function commentCount(dk) {
+      try { return (JSON.parse(localStorage.getItem('shhh_yorumlar_' + dk)) || []).length; }
+      catch { return 0; }
+    }
+
+    function dayLabel(daysAgo, date) {
+      if (daysAgo === 0) return 'Bugün';
+      if (daysAgo === 1) return 'Dün';
+      return date.getDate() + ' ' + MONTHS[date.getMonth()];
+    }
+
+    (function buildList() {
+      const list   = document.getElementById('arsiv-list');
+      const today  = todayDayKey();
+      const now    = new Date();
+
+      for (let i = 0; i < 30; i++) {
+        const dk   = today - i;
+        const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const q    = SORULAR[((dk % SORULAR.length) + SORULAR.length) % SORULAR.length];
+        const cnt  = commentCount(dk);
+        const isToday = i === 0;
+
+        const a = document.createElement('a');
+        a.href = 'tartisma.html?gun=' + dk;
+        a.className = 'arsiv-item' + (isToday ? ' arsiv-item--today' : '');
+        a.innerHTML = `
+          <span class="arsiv-day">${dayLabel(i, date)}</span>
+          <div class="arsiv-item-body">
+            <span class="arsiv-cat">${q.category}</span>
+            <span class="arsiv-q">${q.text}</span>
+          </div>
+          <div class="arsiv-meta">
+            <span class="arsiv-yorum-count">${cnt > 0 ? cnt + ' yorum' : '—'}</span>
+            <span class="arsiv-arrow">→</span>
+          </div>`;
+        list.appendChild(a);
+      }
+    })();
+
+    /* Tema toggle */
+    (function initTheme() {
+      const saved = localStorage.getItem('shhh_theme');
+      const dark  = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      const btn = document.getElementById('t-theme-toggle');
+      if (btn) btn.textContent = dark ? '◑' : '◐';
+      if (btn) btn.addEventListener('click', () => {
+        const curr = document.documentElement.getAttribute('data-theme');
+        const next = curr === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('shhh_theme', next);
+        btn.textContent = next === 'dark' ? '◑' : '◐';
+      });
+    })();
+  </script>
+</body>
+</html>

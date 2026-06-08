@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sipariş — SHHH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="kit.css" />
+</head>
+<body>
+
+  <div id="site-wrapper" aria-hidden="true">
+
+    <header id="main-header">
+      <a href="index.html" class="logo-link">
+        <img src="shhh_logo.svg" alt="Shhh logo" class="header-logo" />
+      </a>
+      <nav class="header-nav" role="navigation" aria-label="Ana menü">
+        <a href="index.html#felsefe" class="nav-link">Felsefe</a>
+        <a href="index.html#kitler"  class="nav-link">Kitler</a>
+        <a href="index.html#rahatla" class="nav-link">Rahatla</a>
+        <a href="index.html#notlar"  class="nav-link">Kendini Keşfet</a>
+        <a href="index.html#gunun-sorusu" class="nav-link">Günün Sorusu</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="kd-hero">
+      <div class="kd-hero-inner">
+        <span class="section-label">Sipariş</span>
+        <h1 class="kd-hero-title">Bir adım<br/>yeter.</h1>
+        <p class="kd-hero-sub">Teslimat bilgilerini doldur, gerisini biz hallederiz.</p>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- Form Bölümü -->
+    <section class="section-alt fade-section" style="padding-top:80px; padding-bottom:120px;">
+      <div class="section-inner kit-inner">
+
+        <!-- Seçili kit etiketi -->
+        <a id="kit-back-link" href="index.html#kitler" class="order-kit-tag">
+          <span class="tag-arrow">←</span>
+          <span id="kit-label">Kit Seçimi</span>
+        </a>
+
+        <!-- Form -->
+        <div id="form-wrapper">
+          <span class="section-label">Teslimat Bilgileri</span>
+          <h2 class="section-title-sm">Nereye gönderelim?</h2>
+
+          <form class="order-form" id="order-form" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">Ad</label>
+                <input type="text" id="first-name" name="first-name" placeholder="Adınız" required />
+              </div>
+              <div class="form-group">
+                <label for="last-name">Soyad</label>
+                <input type="text" id="last-name" name="last-name" placeholder="Soyadınız" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">E-posta</label>
+                <input type="email" id="email" name="email" placeholder="ornek@mail.com" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Telefon</label>
+                <input type="tel" id="phone" name="phone" placeholder="05xx xxx xx xx" />
+              </div>
+            </div>
+
+            <div class="form-row form-row--single">
+              <div class="form-group">
+                <label for="address">Teslimat Adresi</label>
+                <input type="text" id="address" name="address" placeholder="Sokak, mahalle, bina no, daire" required />
+              </div>
+            </div>
+
+            <div class="form-row form-row--third">
+              <div class="form-group">
+                <label for="city">Şehir</label>
+                <input type="text" id="city" name="city" placeholder="İstanbul" required />
+              </div>
+              <div class="form-group">
+                <label for="district">İlçe</label>
+                <input type="text" id="district" name="district" placeholder="Kadıköy" />
+              </div>
+              <div class="form-group">
+                <label for="postal">Posta Kodu</label>
+                <input type="text" id="postal" name="postal" placeholder="34710" />
+              </div>
+            </div>
+
+            <div class="form-row form-row--single">
+              <div class="form-group">
+                <label for="note">Sipariş Notu <span style="color:var(--c-grey-4); font-size:9px; letter-spacing:0.1em;">— İsteğe Bağlı</span></label>
+                <textarea id="note" name="note" placeholder="Hediye paketi, özel mesaj veya dikkat edilmesini istediğiniz bir şey..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="discover-btn">
+                <span>Siparişi Tamamla</span>
+              </button>
+              <p class="form-note">
+                Siparişiniz onaylandıktan sonra<br/>
+                e-posta ile bilgilendirme yapılacaktır.
+              </p>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Başarı mesajı -->
+        <div class="form-success" id="form-success">
+          <span class="section-label">Teşekkürler</span>
+          <h2 class="form-success-title">Siparişin<br/>alındı.</h2>
+          <p class="form-success-text">
+            En kısa sürede e-posta ile sipariş detaylarını göndereceğiz.
+            Hazırlanma süreci başlıyor — iyi gelsin.
+          </p>
+          <a href="index.html#kitler" class="discover-btn" style="margin-top:48px; display:inline-block;">
+            <span>Kitler'e Dön</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-copy">© 2025 — Shhh - BUDAK</p>
+      <p class="footer-tagline">Her şey bir adım atar, sen dur.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    /* Kit parametresini oku ve etiketi güncelle */
+    (function initOrderPage() {
+      const params = new URLSearchParams(window.location.search);
+      const kit    = params.get('kit');
+
+      const kitMap = {
+        'anaokulu':    { label: 'Anaokulu Kiti — 3-6 Yaş',     href: 'anaokulu.html'    },
+        'ilk-ortaokul':{ label: 'İlk-Ortaokul Kiti — 7-14 Yaş', href: 'ilk-ortaokul.html' },
+        'lise':        { label: 'Lise Kiti — 15-18 Yaş',        href: 'lise.html'        },
+        'yetiskin':    { label: 'Yetişkin Kiti',                 href: 'yetiskin.html'    },
+      };
+
+      if (kit && kitMap[kit]) {
+        const data = kitMap[kit];
+        document.getElementById('kit-label').textContent    = data.label;
+        document.getElementById('kit-back-link').href       = data.href;
+        document.title = data.label + ' Siparişi — SHHH';
+      }
+
+      /* Form gönderimi */
+      document.getElementById('order-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const required = this.querySelectorAll('[required]');
+        let valid = true;
+        required.forEach(function (field) {
+          if (!field.value.trim()) {
+            field.closest('.form-group').style.borderColor = '#c0392b';
+            valid = false;
+          } else {
+            field.closest('.form-group').style.borderColor = '';
+          }
+        });
+
+        if (!valid) return;
+
+        document.getElementById('form-wrapper').style.display = 'none';
+        document.getElementById('form-success').classList.add('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

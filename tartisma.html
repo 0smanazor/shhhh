@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tartışma — SHHH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="tartisma.css" />
+</head>
+<body>
+
+  <!-- Çevrimdışı Uyarısı -->
+  <div class="t-offline-banner" id="t-offline-banner">
+    İnternet bağlantısı yok — yorumlar kaydedilemez.
+  </div>
+
+  <div id="site-wrapper" class="visible">
+
+    <header id="main-header" class="scrolled">
+      <a href="index.html" class="logo-link">
+        <img src="shhh_logo.svg" alt="Shhh logo" class="header-logo" />
+      </a>
+      <nav class="header-nav">
+        <a href="index.html#felsefe"      class="nav-link">Felsefe</a>
+        <a href="index.html#kitler"       class="nav-link">Kitler</a>
+        <a href="index.html#rahatla"      class="nav-link">Rahatla</a>
+        <a href="index.html#notlar"       class="nav-link">Kendini Keşfet</a>
+        <a href="index.html#gunun-sorusu" class="nav-link">Günün Sorusu</a>
+      </nav>
+    </header>
+
+    <!-- ── SORU HERO ─────────────────────────────────────────── -->
+    <div class="t-hero">
+      <div class="t-hero-inner">
+        <div class="t-hero-meta">
+          <span class="t-category" id="t-category"></span>
+          <span class="t-date"     id="t-date"></span>
+        </div>
+        <h1 class="t-question" id="t-question"></h1>
+        <div class="t-hero-footer">
+          <p class="t-sub">Bu konuda ne düşünüyorsun?</p>
+          <button class="t-share-btn" id="t-share-btn">Paylaş</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUMLAR ──────────────────────────────────────────── -->
+    <div class="t-comments-section">
+      <div class="t-inner">
+
+        <!-- Yorum Formu -->
+        <div class="t-form-block">
+          <div class="t-anon-row">
+            <span class="t-anon-label">Anonim olarak katılıyorsun —</span>
+            <span class="t-anon-name" id="t-anon-name"></span>
+          </div>
+          <textarea
+            class="t-textarea"
+            id="yorum-input"
+            placeholder="Düşünceni paylaş, bilgi ekle, soru sor…"
+            maxlength="800"
+          ></textarea>
+          <div class="t-form-actions">
+            <span class="t-char-count" id="char-count">0 / 800</span>
+            <button class="t-submit" id="submit-btn">Paylaş</button>
+          </div>
+          <p class="t-hint-min" id="t-hint-min">En az 10 karakter gir.</p>
+        </div>
+
+        <!-- Başlık + Sıralama -->
+        <div class="t-comments-header">
+          <span class="t-comments-count" id="t-comments-count">0 yorum</span>
+          <div class="t-sort-controls">
+            <button class="t-sort-btn active" data-sort="newest">En Yeni</button>
+            <button class="t-sort-btn" data-sort="oldest">En Eski</button>
+            <button class="t-sort-btn" data-sort="top">En Çok Beğenilen</button>
+          </div>
+        </div>
+
+        <!-- Yorum Listesi -->
+        <div class="t-comments-list" id="comments-list"></div>
+
+        <!-- Boş Durum -->
+        <div class="t-empty" id="t-empty">
+          <p>Henüz yorum yok.</p>
+          <p>İlk düşünceyi sen paylaş.</p>
+        </div>
+
+        <!-- Daha Fazla -->
+        <div class="t-load-more-wrap" id="t-load-more-wrap">
+          <button class="t-load-more-btn" id="t-load-more-btn"></button>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /site-wrapper -->
+
+  <!--
+    Firebase'e geçmek için:
+    1. Aşağıdaki iki script satırının başındaki // işaretini kaldır
+    2. tartisma.js içinde FIREBASE_CONFIGURED = true yap
+    3. FIREBASE_CONFIG nesnesini Firebase Console'dan doldur
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  -->
+
+  <script src="script.js"></script>
+  <script src="tartisma.js"></script>
+</body>
+</html>

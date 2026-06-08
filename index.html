@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHHH</title>
+
+  <!-- Google Fonts: Playfair Display (hero) + DM Sans (body/nav) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       LOADING SCREEN
+       Siyah arka plan, 0→100 sayacı, sonra beyaza geçiş
+  ============================================================ -->
+  <div id="loader">
+    <span id="loader-counter">0</span>
+  </div>
+
+  <!-- ============================================================
+       ANA İÇERİK (başlangıçta gizli, loader bittikten sonra açılır)
+  ============================================================ -->
+  <div id="site-wrapper" aria-hidden="true">
+
+    <!-- ====================================================
+         HEADER
+         Sol: logo alanı | Sağ: nav linkleri
+    ==================================================== -->
+    <header id="main-header">
+      <!-- Logo placeholder -->
+    <a href="#" class="logo-link"><img src="shhh_logo.svg" alt="Shhh logo" class="header-logo" /></a>
+
+      <!-- Navigasyon -->
+      <nav class="header-nav" role="navigation" aria-label="Ana menü">
+        <a href="#felsefe" class="nav-link">Felsefe</a>
+        <a href="#kitler"  class="nav-link">Kitler</a>
+        <a href="#rahatla"   class="nav-link">Rahatla</a>
+        <a href="#notlar"  class="nav-link">Kendini Keşfet</a>
+        <a href="#gunun-sorusu" class="nav-link">Günün Sorusu</a>
+      </nav>
+    </header>
+
+    <!-- ====================================================
+         HERO SECTION
+         Tam ekran, ortalanmış başlık
+    ==================================================== -->
+    <section id="hero" aria-label="Açılış bölümü">
+      <div class="hero-content">
+        <h1 class="hero-title">Yavaşlayın.</h1>
+        <p  class="hero-sub">Dikkatinizi&nbsp;Toplayın.</p>
+      </div>
+      <!-- İnce scroll ipucu -->
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         FELSEFİ BÖLÜM
+         Intersection Observer ile fade-in
+    ==================================================== -->
+    <section id="felsefe" class="section-felsefe fade-section" aria-label="Felsefe bölümü">
+      <div class="section-inner">
+        <span class="section-label">01 — Felsefe</span>
+        <h2 class="section-title">Dikkat,<br/>en değerli varlığınızdır.</h2>
+        <div class="section-text">
+          <p>
+            Modern yaşam sürekli bir koşuşturmanın içinde bizi tutsak eder. Her bildirim, 
+            her mesaj, her güncelleme dikkatimizin kırıntılarını alır götürür. Geriye 
+            ne kalır? Yarım kalmış düşünceler, tamamlanmamış anlar, yüzeyin altına 
+            asla inememiş bir zihin.
+          </p>
+          <p>
+            Yavaşlamak zayıflık değil, cesaret işidir. Duraksayabilmek, seçici 
+            olabilmek, hayatın ritmine bilinçli katılmak — bunlar, kalabalığın 
+            tersine yüzebilmeyi gerektirir.
+          </p>
+          <p>
+            Bu bir manifesto değil. Bir davet. Kendi temponuzu bulmak için küçük 
+            bir boşluk.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         DİĞER BÖLÜMLER (Kitler, Reset, Notlar)
+         Fade-in ile gelir, içerik genişletilebilir
+    ==================================================== -->
+    <section id="kitler" class="section-alt fade-section" aria-label="Kitler">
+  <div class="section-inner">
+    <span class="section-label">02 — Kitler</span>
+    <h2 class="section-title-sm">Araçlar değil,<br/>pratikler.</h2>
+    <p class="section-text-sm">
+      İçeriği yakında burada bulabileceksiniz. Kit, doğru araçları değil;
+      doğru alışkanlıkları sunar.
+    </p>
+    <div class="kit-grid">
+      <a href="anaokulu.html" class="kit-card">
+        <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <line class="sun-ray" x1="12" y1="6"     x2="12" y2="3"/>
+          <line class="sun-ray" x1="12" y1="18"    x2="12" y2="21"/>
+          <line class="sun-ray" x1="6"  y1="12"    x2="3"  y2="12"/>
+          <line class="sun-ray" x1="18" y1="12"    x2="21" y2="12"/>
+          <line class="sun-ray" x1="7.76" y1="7.76"   x2="5.64" y2="5.64"/>
+          <line class="sun-ray" x1="16.24" y1="16.24" x2="18.36" y2="18.36"/>
+          <line class="sun-ray" x1="7.76" y1="16.24"  x2="5.64" y2="18.36"/>
+          <line class="sun-ray" x1="16.24" y1="7.76"  x2="18.36" y2="5.64"/>
+        </svg>
+        <span class="kit-card-label">Anaokulu</span>
+        <span class="kit-card-cta">İncele</span>
+      </a>
+      <a href="ilk-ortaokul.html" class="kit-card">
+        <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="book-closed" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path class="book-closed" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <path class="book-page-l" pathLength="100" d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path class="book-page-r" pathLength="100" d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span class="kit-card-label">İlk-Ortaokul</span>
+        <span class="kit-card-cta">İncele</span>
+      </a>
+      <a href="lise.html" class="kit-card">
+        <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="9" y1="18" x2="15" y2="18"/>
+          <line x1="10" y1="22" x2="14" y2="22"/>
+          <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+          <line class="glow-ray" x1="12"    y1="1"    x2="12"    y2="-1"/>
+          <line class="glow-ray" x1="7.06"  y1="3.06" x2="5.65"  y2="1.65"/>
+          <line class="glow-ray" x1="16.94" y1="3.06" x2="18.35" y2="1.65"/>
+          <line class="glow-ray" x1="5"     y1="8"    x2="3"     y2="8"/>
+          <line class="glow-ray" x1="19"    y1="8"    x2="21"    y2="8"/>
+        </svg>
+        <span class="kit-card-label">Lise</span>
+        <span class="kit-card-cta">İncele</span>
+      </a>
+      <a href="yetiskin.html" class="kit-card">
+        <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <!-- İş adamı: kafa -->
+          <circle cx="8" cy="4.5" r="2"/>
+          <!-- İş adamı: ceket gövdesi -->
+          <path d="M4.5 18 L4.5 8.5 Q8 7 11.5 8.5 L11.5 18"/>
+          <!-- Yaka çizgileri -->
+          <path d="M7 8.5 L6.5 12"/>
+          <path d="M9 8.5 L9.5 12"/>
+          <!-- Evrak çantası: gövde (sabit) -->
+          <rect x="13.5" y="14" width="8" height="4" rx="0.5"/>
+          <!-- Evrak çantası: kapak (hover'da açılır) -->
+          <g class="case-lid">
+            <rect x="13.5" y="10.5" width="8" height="3.5" rx="0.5"/>
+            <path d="M15.5 10.5 L15.5 9 L19.5 9 L19.5 10.5"/>
+          </g>
+        </svg>
+        <span class="kit-card-label">Yetişkin</span>
+        <span class="kit-card-cta">İncele</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="rahatla" class="section-dark fade-section" aria-label="Rahatla">
+  <div class="section-inner">
+    <span class="section-label section-label--light">03 — Rahatla</span>
+    <h2 class="section-title-sm section-title-sm--light">Sıfırlama<br/>ritüelleri.</h2>
+    <p class="section-text-sm section-text-sm--light">
+      Günlük reset döngüleri — zihinsel temizlik için tasarlanmış kısa
+      pratikler. Beş dakika. Her gün.
+    </p>
+    <div class="breath-wrapper">
+      <div class="breath-ring" id="breathRing">
+        <svg class="breath-svg" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="82" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+          <circle id="ringProgress" cx="90" cy="90" r="82" fill="none"
+            stroke="rgba(255,255,255,0.75)" stroke-width="1.5"
+            stroke-dasharray="515" stroke-dashoffset="515"/>
+        </svg>
+        <div class="breath-circle" id="breathCircle">
+          <span class="breath-label" id="breathLabel">Başla</span>
+        </div>
+      </div>
+      <p class="breath-phase" id="breathPhase"></p>
+      <p class="breath-timer" id="breathTimer"></p>
+    </div>
+  </div>
+</section>
+
+<section id="notlar" class="section-alt fade-section" aria-label="Notlar">
+  <div class="section-inner">
+    <span class="section-label">04 — Kendini Keşfet</span>
+    <h2 class="section-title-sm">Teknolojiye<br/>ne kadar bağımlısın?</h2>
+    <p class="section-text-sm">
+      Teknolojiyi günlük hayatında nasıl kullanıyorsun? Öğrenmek için tıkla!
+    </p>
+    <a href="deneme.html" class="discover-btn"><span>Keşfet</span></a>
+  </div>
+</section>
+
+    <!-- ====================================================
+         GÜNÜN SORUSU
+    ==================================================== -->
+    <section id="gunun-sorusu" class="section-dark fade-section" aria-label="Günün Sorusu">
+      <div class="section-inner">
+        <span class="section-label section-label--light">05 — Günün Sorusu</span>
+        <h2 class="section-title-sm section-title-sm--light">Bugün merak et.</h2>
+        <p class="section-text-sm section-text-sm--light">
+          Her gün farklı bir araştırma konusu. Oku, düşün, keşfet.
+        </p>
+
+        <div class="question-card">
+          <div class="question-card-meta">
+            <span class="question-category" id="question-category"></span>
+            <span class="question-date" id="question-date"></span>
+          </div>
+          <p class="question-text" id="question-text"></p>
+        </div>
+
+        <a class="discuss-btn" id="discuss-btn" href="tartisma.html">
+          <span>Tartışmaya Katıl</span>
+        </a>
+
+        <p class="question-next-note">Yarın yeni bir soru gelecek.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         FOOTER
+    ==================================================== -->
+    <footer class="site-footer">
+      <p class="footer-copy">© 2025 — Shhh - BUDAK</p>
+      <p class="footer-tagline">Her şey bir adım atar, sen dur.</p>
+    </footer>
+
+  </div><!-- /site-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>

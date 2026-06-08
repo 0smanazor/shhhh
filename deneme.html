@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kendini Keşfet — SHHH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="quiz.css" />
+</head>
+<body>
+
+  <div id="site-wrapper" class="visible">
+
+    <header id="main-header">
+      <a href="index.html" class="logo-link">
+        <img src="shhh_logo.svg" alt="Shhh logo" class="header-logo" />
+      </a>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">← Geri</a>
+      </nav>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════
+         EKRAN 1 — TEST LİSTESİ
+    ══════════════════════════════════════════════════════ -->
+    <div id="screen-list" class="quiz-screen active">
+      <div class="quiz-container">
+        <span class="section-label">04 — Kendini Keşfet</span>
+        <h1 class="section-title">Teknolojiye<br/>ne kadar bağımlısın?</h1>
+        <p class="quiz-intro">Aşağıdaki testlerden birini seç ve kendi dijital profilini keşfet.</p>
+
+        <div class="test-list">
+
+          <button class="test-card" data-test="ekran">
+            <div class="test-card-inner">
+              <span class="test-card-num">01</span>
+              <div>
+                <p class="test-card-title">Ekran Bağımlılığı Testi</p>
+                <p class="test-card-desc">Telefon ve ekranlarla ilişkini ölç. 10 soru.</p>
+              </div>
+            </div>
+            <span class="test-card-arrow">→</span>
+          </button>
+
+          <button class="test-card" data-test="aliskanlik">
+            <div class="test-card-inner">
+              <span class="test-card-num">02</span>
+              <div>
+                <p class="test-card-title">Dijital Alışkanlıklar Testi</p>
+                <p class="test-card-desc">Günlük dijital rutinini değerlendir. 10 soru.</p>
+              </div>
+            </div>
+            <span class="test-card-arrow">→</span>
+          </button>
+
+          <button class="test-card" data-test="odak">
+            <div class="test-card-inner">
+              <span class="test-card-num">03</span>
+              <div>
+                <p class="test-card-title">Odak & Konsantrasyon Testi</p>
+                <p class="test-card-desc">Teknolojinin dikkatine olan etkisini ölç. 10 soru.</p>
+              </div>
+            </div>
+            <span class="test-card-arrow">→</span>
+          </button>
+
+          <button class="test-card" data-test="uyku">
+            <div class="test-card-inner">
+              <span class="test-card-num">04</span>
+              <div>
+                <p class="test-card-title">Uyku & Teknoloji Testi</p>
+                <p class="test-card-desc">Ekranların uyku kalitenine etkisini keşfet. 10 soru.</p>
+              </div>
+            </div>
+            <span class="test-card-arrow">→</span>
+          </button>
+
+          <button class="test-card" data-test="sosyalmedya">
+            <div class="test-card-inner">
+              <span class="test-card-num">05</span>
+              <div>
+                <p class="test-card-title">Sosyal Medya Testi</p>
+                <p class="test-card-desc">Sosyal medyayla ilişkini sorgula. 10 soru.</p>
+              </div>
+            </div>
+            <span class="test-card-arrow">→</span>
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         EKRAN 2 — QUIZ
+    ══════════════════════════════════════════════════════ -->
+    <div id="screen-quiz" class="quiz-screen">
+      <div class="quiz-container">
+
+        <div class="quiz-header">
+          <span id="quiz-label" class="section-label"></span>
+          <button class="quiz-back-btn" id="btn-back-to-list">← Testler</button>
+        </div>
+
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="quiz-progress-text" id="progress-text">1 / 10</span>
+        </div>
+
+        <p class="quiz-question" id="quiz-question"></p>
+
+        <div class="quiz-options" id="quiz-options"></div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         EKRAN 3 — SONUÇ
+    ══════════════════════════════════════════════════════ -->
+    <div id="screen-result" class="quiz-screen">
+      <div class="quiz-container result-container">
+        <span class="section-label" id="result-label"></span>
+        <h2 class="result-title" id="result-title"></h2>
+        <p class="result-desc" id="result-desc"></p>
+        <div class="result-score-wrap">
+          <span class="result-score-num" id="result-score"></span>
+          <span class="result-score-label" id="result-max">/ 40 puan</span>
+        </div>
+        <div class="result-actions">
+          <button class="result-btn result-btn--outline" id="btn-retry">Tekrar Dene</button>
+          <a href="index.html" class="result-btn result-btn--fill">Ana Sayfa</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /site-wrapper -->
+
+  <script src="script.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>

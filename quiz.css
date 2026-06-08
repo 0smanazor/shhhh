@@ -1,0 +1,322 @@
+/* ============================================================
+   quiz.css — Kendini Keşfet / Test Sayfası
+============================================================ */
+
+/* ── Ekran geçişleri ──────────────────────────────────────── */
+.quiz-screen {
+  display: none;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 60px) 40px 80px;
+}
+
+.quiz-screen.active {
+  display: block;
+}
+
+/* ── Ortak konteyner ──────────────────────────────────────── */
+.quiz-container {
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Test listesi girişi ──────────────────────────────────── */
+.quiz-intro {
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 300;
+  color: var(--c-grey-2);
+  line-height: 1.7;
+  margin-bottom: 56px;
+}
+
+/* ── Test kartları ────────────────────────────────────────── */
+.test-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--c-grey-4);
+}
+
+.test-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 28px 0;
+  border: none;
+  border-bottom: 1px solid var(--c-grey-4);
+  background: transparent;
+  text-align: left;
+  cursor: none;
+  transition: opacity 0.25s ease;
+}
+
+.test-card:hover {
+  opacity: 0.5;
+}
+
+.test-card-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.test-card-num {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--c-grey-3);
+  min-width: 24px;
+}
+
+.test-card-title {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.8vw, 18px);
+  font-weight: 400;
+  color: var(--c-black);
+  margin-bottom: 4px;
+}
+
+.test-card-desc {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--c-grey-3);
+  letter-spacing: 0.03em;
+}
+
+.test-card-arrow {
+  font-size: 18px;
+  color: var(--c-grey-3);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.test-card:hover .test-card-arrow {
+  transform: translateX(4px);
+  color: var(--c-black);
+}
+
+/* ── Quiz header ──────────────────────────────────────────── */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.quiz-back-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--c-grey-3);
+  cursor: none;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.quiz-back-btn:hover {
+  color: var(--c-black);
+}
+
+/* ── İlerleme çubuğu ──────────────────────────────────────── */
+.quiz-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.quiz-progress-bar {
+  flex: 1;
+  height: 1px;
+  background: var(--c-grey-4);
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--c-black);
+  transition: width 0.4s var(--ease-out);
+  width: 10%;
+}
+
+.quiz-progress-text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--c-grey-3);
+  white-space: nowrap;
+}
+
+/* ── Soru ─────────────────────────────────────────────────── */
+.quiz-question {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--c-black);
+  letter-spacing: -0.01em;
+  margin-bottom: 40px;
+  min-height: 80px;
+}
+
+/* ── Şıklar ───────────────────────────────────────────────── */
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--c-grey-4);
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border: none;
+  border-bottom: 1px solid var(--c-grey-4);
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  cursor: none;
+  transition: opacity 0.2s ease;
+}
+
+.quiz-option:hover {
+  opacity: 0.5;
+}
+
+.quiz-option-letter {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--c-grey-3);
+  min-width: 16px;
+  text-transform: uppercase;
+}
+
+.quiz-option-text {
+  font-size: clamp(14px, 1.5vw, 15px);
+  font-weight: 300;
+  color: var(--c-black);
+  line-height: 1.5;
+}
+
+/* Seçilince kısa flash animasyonu */
+.quiz-option.selected {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ── Sonuç ekranı ─────────────────────────────────────────── */
+.result-container {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--nav-h) - 140px);
+  justify-content: center;
+}
+
+.result-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.5vw, 56px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--c-black);
+  margin-bottom: 24px;
+}
+
+.result-desc {
+  font-size: clamp(14px, 1.6vw, 16px);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--c-grey-2);
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.result-score-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--c-grey-4);
+}
+
+.result-score-num {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--c-black);
+}
+
+.result-score-label {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--c-grey-3);
+  letter-spacing: 0.06em;
+}
+
+/* ── Sonuç butonları ──────────────────────────────────────── */
+.result-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.result-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--c-black);
+  cursor: none;
+  transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+.result-btn--outline {
+  background: transparent;
+  color: var(--c-black);
+}
+
+.result-btn--outline:hover {
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+.result-btn--fill {
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+.result-btn--fill:hover {
+  background: transparent;
+  color: var(--c-black);
+}
+
+/* ── Mobil ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .quiz-screen {
+    padding: calc(var(--nav-h) + 40px) 24px 60px;
+  }
+
+  .quiz-question {
+    min-height: unset;
+  }
+}
